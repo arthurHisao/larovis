@@ -63,5 +63,5 @@ RUN echo 'server { listen 80; root /var/www/public; index index.php; location / 
 
 EXPOSE 80
 
-# Start PHP-FPM and Nginx
-CMD php-fpm -D && nginx -g "daemon off;"
+# Run migrations/seeders and start PHP-FPM + Nginx
+CMD ["sh", "-c", "php artisan config:clear && php artisan migrate --force && php artisan db:seed --class=PublicDemoSeeder --force && chown -R www-data:www-data /var/www/storage /var/www/bootstrap/cache && php-fpm -D && exec nginx -g 'daemon off;'"]
