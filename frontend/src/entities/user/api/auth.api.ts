@@ -1,4 +1,4 @@
-import { api } from "@/shared/api/axios";
+import { api, web } from "@/shared/api/axios";
 
 interface LoginPayload {
   email: string;
@@ -8,7 +8,7 @@ interface LoginPayload {
 export const authApi = {
   // 1. Pede o cookie CSRF para o Laravel inicializar a sessão
   async getCsrfToken() {
-    await api.get("/sanctum/csrf-cookie", { baseURL: "http://localhost:8000" });
+    await web.get("/sanctum/csrf-cookie");
   },
 
   // 2. Realiza a autenticação
