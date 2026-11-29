@@ -28,7 +28,6 @@ const emit = defineEmits<{
 
 const {
   comment,
-  isLast = false,
   isRoot,
   depth = 0,
   hasNextSibling,
@@ -39,7 +38,7 @@ const MAX_DEPTH = 3;
 
 const commentClasses = computed(() => {
   const classes = ["relative flex gap-3 text-xs group w-full pb-3 pl-1"];
-  const hasChildren = comment?.replies?.length > 0;
+  const hasChildren = (comment.replies?.length ?? 0) > 0;
 
   // 1. LINHA VERTICAL PARA BAIXO (O Pai cria essa linha se ele tiver filhos)
   if (hasChildren) {
@@ -112,7 +111,7 @@ const handleReplyCreated = (createdComment: Comment) => {
       <!-- Avatar -->
       <Avatar class="h-8 w-8 shrink-0 z-10 ring-4 ring-background/10">
         <AvatarImage
-          :src="comment.author.avatar"
+          :src="comment.author.avatar ?? ''"
           :alt="comment.author.name"
         />
         <AvatarFallback class="bg-gray-300 text-primary font-bold">
@@ -136,8 +135,8 @@ const handleReplyCreated = (createdComment: Comment) => {
 
             <CommentActionsMenu
               :is-author="isAuthor"
-              @delete="deletePost(comment?.id)"
-              @toggle-reply="toggleReplyBox(comment?.id)"
+              @delete="deletePost(comment.id)"
+              @toggle-reply="toggleReplyBox(comment.id)"
             />
           </div>
         </div>
@@ -147,7 +146,7 @@ const handleReplyCreated = (createdComment: Comment) => {
           class="bg-blue-400 h-5 items-center text-[10px] font-thin py-0.5"
         >
           <AtSign class="size-2.5!" />
-          {{ comment?.mention }}
+          {{ comment.mention ?? "" }}
         </Badge>
         <p class="text-foreground/90 whitespace-pre-line">
           {{ comment.content }}
@@ -164,8 +163,8 @@ const handleReplyCreated = (createdComment: Comment) => {
 
     <!-- Comentário Filhos -->
     <CommentThreadList
-      v-if="comment.replies && comment.replies.length"
-      :comments="comment.replies"
+      v-if="(comment.replies?.length ?? 0) > 0"
+      :comments="comment.replies ?? []"
       :depth="depth + 1"
       :class="[depth < MAX_DEPTH ? 'pl-8' : '']"
       :is-author="isAuthor"

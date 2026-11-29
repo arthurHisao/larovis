@@ -8,7 +8,6 @@ import {
   LoaderCircle,
   Pencil,
   Trash2,
-  Users,
   X,
 } from "lucide-vue-next";
 import { useAuthStore } from "@/entities/user/model/auth.store";

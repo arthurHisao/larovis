@@ -3,7 +3,6 @@ import { ref } from "vue";
 import {
   Home,
   Megaphone,
-  Bookmark,
   ChevronDown,
   Building2,
   Users,

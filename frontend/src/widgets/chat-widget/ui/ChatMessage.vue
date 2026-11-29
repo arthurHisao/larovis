@@ -232,7 +232,7 @@ const handleGroupScroll = async (groupId: number, event: Event) => {
     if (
       messageStore.groupMessagesNextCursor?.[groupId] &&
       !messageStore.loadingMoreGroupMessages?.[groupId] &&
-      !messageStore.loadingGroupConversations?.[groupId]
+      !messageStore.loadingGroupMessages?.[groupId]
     ) {
       const oldScrollHeight = target.scrollHeight;
       const oldScrollTop = target.scrollTop;
@@ -625,7 +625,7 @@ const handleDraftUpdate = (
             <div
               v-else-if="
                 !messageStore.groupMessagesNextCursor?.[groupId] &&
-                !messageStore.loadingGroupConversations?.[groupId] &&
+                !messageStore.loadingGroupMessages?.[groupId] &&
                 (messageStore.groupMessages?.[groupId]?.length || 0) > 0
               "
               class="py-1 text-center text-[10px] text-muted-foreground/60 select-none"
@@ -634,7 +634,7 @@ const handleDraftUpdate = (
             </div>
 
             <p
-              v-if="messageStore.loadingGroupConversations?.[groupId]"
+              v-if="messageStore.loadingGroupMessages?.[groupId]"
               class="py-2 text-center text-xs text-muted-foreground flex items-center justify-center gap-1.5"
             >
               <LoaderCircle class="h-3.5 w-3.5 animate-spin text-primary" />
@@ -720,7 +720,7 @@ const handleDraftUpdate = (
                   <DropdownMenu :modal="false">
                     <DropdownMenuTrigger as-child>
                       <Button
-                        :size="'10px'"
+                        size="icon-xs"
                         variant="ghost"
                         :class="[
                           'absolute top-0.5 rounded-full ',
@@ -1099,7 +1099,7 @@ const handleDraftUpdate = (
                     <DropdownMenu :modal="false">
                       <DropdownMenuTrigger as-child>
                         <Button
-                          :size="'10px'"
+                          size="icon-xs"
                           variant="ghost"
                           :class="[
                             'absolute top-0.5 rounded-full ',

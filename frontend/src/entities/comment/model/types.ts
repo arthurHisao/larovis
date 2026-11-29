@@ -7,7 +7,7 @@ export interface CommentAuthor {
 export interface Comment {
   id: number;
   postId: number;
-  mention: string;
+  mention?: string;
   author: CommentAuthor;
   content: string;
   createdAt: string;

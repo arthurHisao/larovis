@@ -14,7 +14,7 @@ import {
   DropdownMenuTrigger,
 } from "@/shared/ui/dropdown-menu";
 import { Input } from "@/shared/ui/input";
-import { Edit, Pencil, Trash } from "@lucide/vue";
+import { Pencil, Trash } from "@lucide/vue";
 
 defineProps<{
   isOpen: boolean;
@@ -33,8 +33,6 @@ const emit = defineEmits<{
 const authStore = useAuthStore();
 const messageStore = useMessageStore();
 const search = ref("");
-const listContainerRef = ref<HTMLElement | null>(null);
-
 const isGroupAdmin = (group: ChatUser) => {
   const currentUserId = authStore.user?.id;
   if (!currentUserId) return false;
@@ -102,7 +100,6 @@ onBeforeUnmount(() => {
 <template>
   <div
     v-show="isOpen"
-    ref="listContainerRef"
     class="p-3 space-y-3 h-96 overflow-y-auto"
     @scroll.passive="handleScroll"
   >

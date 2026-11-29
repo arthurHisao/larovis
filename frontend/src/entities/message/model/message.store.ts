@@ -194,7 +194,7 @@ export const useMessageStore = defineStore("messages", () => {
     parentId?: number,
   ) {
     const response = await messageApi.sendMessage(receiverId, text, parentId);
-    const newMessage = { refer: [], ...response };
+    const newMessage = { ...response, refer: response.refer ?? [] };
     addIncomingMessage(receiverId, newMessage);
     return newMessage;
   }
@@ -236,7 +236,7 @@ export const useMessageStore = defineStore("messages", () => {
     const groupItem: ChatUser = {
       id: created.id,
       key: created.key ?? `group-${created.id}`,
-      chatId: created.chatId ?? created.chat_id ?? created.id,
+      chatId: created.chatId ?? created.id,
       isGroup: true,
       name: created.name,
       avatar: created.avatar ?? null,
@@ -317,7 +317,7 @@ export const useMessageStore = defineStore("messages", () => {
     parentId?: number,
   ) {
     const response = await messageApi.sendGroupMessage(chatId, text, parentId);
-    const newMessage = { refer: [], ...response };
+    const newMessage = { ...response, refer: response.refer ?? [] };
     addIncomingGroupMessage(chatId, newMessage);
     return newMessage;
   }

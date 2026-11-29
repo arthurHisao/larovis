@@ -28,6 +28,7 @@ export interface ChatMessage {
   text: string;
   time: string;
   refer: ChatMessageReference[];
+  isRead?: boolean;
 }
 
 export interface CursorPaginationMeta {
@@ -53,6 +54,15 @@ export interface CursorPaginatedResponse<T> {
 export interface CreateGroupPayload {
   name: string;
   memberIds: number[];
+}
+
+export interface CreatedGroupChat {
+  id: number;
+  key?: string;
+  chatId?: number;
+  name: string;
+  avatar?: string | null;
+  department?: string | null;
 }
 
 export interface UpdateGroupPayload {

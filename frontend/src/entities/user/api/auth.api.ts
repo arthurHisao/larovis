@@ -1,5 +1,10 @@
 import { api } from "@/shared/api/axios";
 
+interface LoginPayload {
+  email: string;
+  password: string;
+}
+
 export const authApi = {
   // 1. Pede o cookie CSRF para o Laravel inicializar a sessão
   async getCsrfToken() {

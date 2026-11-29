@@ -1,12 +1,10 @@
 <script setup lang="ts">
 import { RouterLink, useRouter } from "vue-router";
-import { Bell, Search, User, Settings, LogOut } from "lucide-vue-next";
+import { LogOut } from "lucide-vue-next";
 
 // Componentes da camada shared/ui do Shadcn
 import { Button } from "@/shared/ui/button";
-import { Input } from "@/shared/ui/input";
 import { Separator } from "@/shared/ui/separator";
-import { Avatar, AvatarImage, AvatarFallback } from "@/shared/ui/avatar";
 import {
   DropdownMenu,
   DropdownMenuContent,

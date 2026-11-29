@@ -4,7 +4,6 @@ import {
   MoreHorizontal,
   Heart,
   MessageSquare,
-  Bookmark,
   X,
   ChevronLeft,
   ChevronRight,
@@ -121,7 +120,7 @@ onUnmounted(() => {
 
   <!-- Card Principal -->
   <Card
-    v-else
+    v-else-if="post"
     class="px-6 border-border bg-card space-y-4"
   >
     <!-- Header do Post -->
@@ -255,7 +254,7 @@ onUnmounted(() => {
       v-if="isCommentBoxExpanded"
       class="border-none shadow-none w-full px-0"
       textareaPlaceholder="Insira o seu comentário..."
-      :postId="post?.id"
+      :postId="post.id"
     />
 
     <Button
@@ -286,7 +285,7 @@ onUnmounted(() => {
       leave-to-class="opacity-0"
     >
       <div
-        v-if="activeImageIndex !== null && post?.images?.[activeImageIndex]"
+        v-if="post && activeImageIndex !== null && post.images?.[activeImageIndex]"
         class="fixed inset-0 z-50 flex items-center justify-center bg-black/90 backdrop-blur-md p-4 select-none"
         @click.self="closeViewer"
       >

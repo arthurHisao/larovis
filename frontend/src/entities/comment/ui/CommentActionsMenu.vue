@@ -6,10 +6,8 @@ import DropdownMenuGroup from "@/shared/ui/dropdown-menu/DropdownMenuGroup.vue";
 import DropdownMenuItem from "@/shared/ui/dropdown-menu/DropdownMenuItem.vue";
 import DropdownMenuTrigger from "@/shared/ui/dropdown-menu/DropdownMenuTrigger.vue";
 import {
-  MessageCircleWarning,
   MessageSquareReply,
   MoreHorizontal,
-  Pencil,
   Trash,
 } from "lucide-vue-next";
 

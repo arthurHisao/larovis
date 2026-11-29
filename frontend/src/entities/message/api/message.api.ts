@@ -5,6 +5,7 @@ import type {
   CreatedGroupChat,
   CreateGroupPayload,
   CursorPaginatedResponse,
+  UpdateGroupPayload,
 } from "../model/types";
 
 export interface GetConversationsParams {

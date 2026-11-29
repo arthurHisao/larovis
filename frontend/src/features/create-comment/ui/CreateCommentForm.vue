@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { onMounted, ref } from "vue";
-import { Paperclip, Image } from "lucide-vue-next";
 import Textarea from "@/shared/ui/textarea/Textarea.vue";
 import Card from "@/shared/ui/card/Card.vue";
 import { Button } from "@/shared/ui/button";

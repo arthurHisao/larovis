@@ -9,8 +9,6 @@ import type { Post } from "@/entities/post/model/types";
 import { Button } from "@/shared/ui/button";
 import { Textarea } from "@/shared/ui/textarea";
 
-import ChatWidget from "@/widgets/chat-widget/ui/ChatWidget.vue";
-
 import { postService } from "@/entities/post/api/post-service";
 
 const router = useRouter();
@@ -29,7 +27,7 @@ const actionError = ref<string | null>(null);
 
 // Ação de simulação para o Like
 const handleToggleLike = async (postId: number) => {
-  const like = await postService.toggleLike(postId);
+  await postService.toggleLike(postId);
   const post = posts?.value?.find((p) => p.id === postId);
   if (post) {
     post.isLiked = !post.isLiked;
