@@ -12,12 +12,14 @@ export interface PostImage {
 
 export interface Post {
   id: number;
+  title?: string | null;
   author: Author;
   content: string;
   createdAt: string;
   department?: string;
   department_id?: number | null;
   type?: string;
+  isPinned?: boolean;
   images?: PostImage[];
   likesCount: number;
   commentsCount: number;

@@ -38,11 +38,18 @@ export function useLogin() {
     }
   }
 
+  async function handleGuestLogin() {
+    email.value = "ana.souza@larovis.com";
+    password.value = "12345678";
+    await handleLogin();
+  }
+
   return {
     email,
     password,
     isLoading,
     errorMessage,
     handleLogin,
+    handleGuestLogin,
   };
 }

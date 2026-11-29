@@ -241,13 +241,14 @@ onUnmounted(() => {
         </Button>
       </div>
 
-      <Button
+      <!-- @todo criar botão de salvar posts no futuro -->
+      <!-- <Button
         variant="ghost"
         size="icon"
         class="h-8 w-8"
       >
         <Bookmark class="h-4 w-4" />
-      </Button>
+      </Button> -->
     </div>
 
     <CreateCommentForm

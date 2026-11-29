@@ -12,7 +12,14 @@ import { Input } from "@/shared/ui/input";
 import { Label } from "@/shared/ui/label";
 import { useLogin } from "../model/use-login";
 
-const { email, password, isLoading, errorMessage, handleLogin } = useLogin();
+const {
+  email,
+  password,
+  isLoading,
+  errorMessage,
+  handleLogin,
+  handleGuestLogin,
+} = useLogin();
 </script>
 
 <template>
@@ -62,14 +69,14 @@ const { email, password, isLoading, errorMessage, handleLogin } = useLogin();
             />
           </div>
 
-          <div class="flex items-center">
+          <!-- <div class="flex items-center">
             <a
               href="#"
               class="ml-auto inline-block text-sm underline"
             >
               Esqueceu a senha?
             </a>
-          </div>
+          </div> -->
         </div>
       </form>
     </CardContent>
@@ -83,6 +90,15 @@ const { email, password, isLoading, errorMessage, handleLogin } = useLogin();
       >
         <span v-if="isLoading">Entrando...</span>
         <span v-else>Login</span>
+      </Button>
+      <Button
+        type="button"
+        variant="outline"
+        class="w-full"
+        :disabled="isLoading"
+        @click="handleGuestLogin"
+      >
+        Entrar como convidado
       </Button>
     </CardFooter>
   </Card>

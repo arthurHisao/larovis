@@ -30,6 +30,11 @@ const routes: Array<RouteRecordRaw> = [
         name: "create-post",
         component: () => import("@/pages/create-post"),
       },
+      {
+        path: "/coming-soon",
+        name: "coming-soon",
+        component: () => import("@/pages/coming-soon/ComingSoon.vue"),
+      },
       // {
       //     path: "departamento/:slug",
       //     name: "department",

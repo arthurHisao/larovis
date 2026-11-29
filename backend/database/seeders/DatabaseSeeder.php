@@ -14,12 +14,15 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
+        // $this->call([
+        //     DepartmentSeeder::class,
+        //     UserSeeder::class,
+        //     PostSeeder::class,
+        //     PostCommentSeeder::class, // Aquela que criamos com a função recursiva da treta
+        //     ChatSeeder::class,
+        // ]);
         $this->call([
-            DepartmentSeeder::class,
-            UserSeeder::class,
-            PostSeeder::class,
-            PostCommentSeeder::class, // Aquela que criamos com a função recursiva da treta
-            ChatSeeder::class,
+            PublicDemoSeeder::class,
         ]);
     }
 }

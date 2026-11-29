@@ -89,9 +89,15 @@ const handleLogout = async () => {
           <DropdownMenuTrigger as-child>
             <Button
               variant="ghost"
-              class="relative h-9 w-9 rounded-full"
+              class="relative h-9 rounded-full pl-1 pr-2.5 gap-2 cursor-pointer"
             >
-              <UserAvatar class="relative h-9 w-9 rounded-full" />
+              <span
+                v-if="authStore.user?.name"
+                class="hidden sm:inline-block text-sm font-medium text-foreground truncate max-w-40"
+              >
+                {{ authStore.user.name }}
+              </span>
+              <UserAvatar class="relative h-8 w-8 rounded-full" />
             </Button>
           </DropdownMenuTrigger>
 

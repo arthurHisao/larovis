@@ -886,10 +886,9 @@ const handleDraftUpdate = (
       </Transition>
     </Card>
   </div>
-  <template>
-    <!-- Janelas Individuais (1-a-1) -->
-    <div
-      v-for="userId in activeChatUserIds"
+  <!-- Janelas Individuais (1-a-1) -->
+  <div
+    v-for="userId in activeChatUserIds"
       :key="`user-${userId}`"
       class="w-80 shadow-lg transition-all duration-300"
     >
@@ -1202,5 +1201,4 @@ const handleDraftUpdate = (
         </Transition>
       </Card>
     </div>
-  </template>
 </template>
