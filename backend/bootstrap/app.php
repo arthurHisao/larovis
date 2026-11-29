@@ -14,8 +14,16 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        // Confia nos headers HTTPS/Proxy do Render e do Rewrite
+        $middleware->trustProxies(at: '*');
+
         // Habilita o suporte a cookies stateful para o Sanctum nas rotas de API
         $middleware->statefulApi();
+
+        // Evita redirect 302 para /login em chamadas de API (devolve 401 JSON)
+        $middleware->redirectGuestsTo(
+            fn (Request $request) => ($request->is('api/*') || $request->expectsJson()) ? null : '/login'
+        );
 
         // Desativa a checagem APENAS se o projeto estiver rodando localmente em ambiente de testes
         // env('APP_ENV') 

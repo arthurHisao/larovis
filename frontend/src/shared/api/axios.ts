@@ -33,8 +33,12 @@ api.interceptors.response.use(
       error.config?.url?.includes("/login") ||
       error.config?.url?.includes("/user");
 
-    // Só redireciona se der 401 em rotas de dados (posts, etc.) e NÃO em rotas de autenticação
-    if (error.response?.status === 401 && !isAuthRequest) {
+    // Só redireciona se der 401 fora de /login e em rotas de dados
+    if (
+      error.response?.status === 401 &&
+      !isAuthRequest &&
+      window.location.pathname !== "/login"
+    ) {
       window.location.href = "/login";
     }
     return Promise.reject(error);
