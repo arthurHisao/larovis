@@ -55,7 +55,7 @@ export function subscribeToChatRoom(
     if (isGroup) {
       messageStore.addIncomingGroupMessage(chatId, event.message);
     } else {
-      messageStore.addIncomingGroupMessage(conversationUserId, event.message);
+      messageStore.addIncomingMessage(conversationUserId, event.message);
     }
 
     messageStore.markAsRead(chatId);

@@ -18,6 +18,38 @@ export const useMessageStore = defineStore("messages", () => {
 
   const hasMoreConversations = computed(() => !!nextCursor.value);
 
+  function promoteConversation(contact: ChatUser) {
+    const contactId = contact.isGroup
+      ? (contact.chatId ?? contact.id)
+      : contact.id;
+    const index = conversationsList.value.findIndex((item) => {
+      if (Boolean(item.isGroup) !== Boolean(contact.isGroup)) return false;
+
+      const itemId = item.isGroup ? (item.chatId ?? item.id) : item.id;
+      return itemId === contactId;
+    });
+    const conversation =
+      index === -1 ? contact : conversationsList.value[index];
+
+    conversationsList.value = [
+      conversation,
+      ...conversationsList.value.filter((_, itemIndex) => itemIndex !== index),
+    ];
+  }
+
+  function moveConversationToTop(id: number, isGroup = false) {
+    const contact = conversationsList.value.find((item) => {
+      if (Boolean(item.isGroup) !== isGroup) return false;
+      return isGroup ? (item.chatId ?? item.id) === id : item.id === id;
+    }) ??
+      (!isGroup
+        ? (onlineUsers.value.find((item) => item.id === id) ??
+          knownOnlineUsers.value.find((item) => item.id === id))
+        : undefined);
+
+    if (contact) promoteConversation(contact);
+  }
+
   // Estado das conversas 1-a-1 (indexado por userId)
   const conversations = ref<Record<number, ChatMessage[]>>({});
   const messagesNextCursor = ref<Record<number, string | null>>({});
@@ -196,6 +228,7 @@ export const useMessageStore = defineStore("messages", () => {
     const response = await messageApi.sendMessage(receiverId, text, parentId);
     const newMessage = { ...response, refer: response.refer ?? [] };
     addIncomingMessage(receiverId, newMessage);
+    moveConversationToTop(receiverId);
     return newMessage;
   }
 
@@ -319,6 +352,7 @@ export const useMessageStore = defineStore("messages", () => {
     const response = await messageApi.sendGroupMessage(chatId, text, parentId);
     const newMessage = { ...response, refer: response.refer ?? [] };
     addIncomingGroupMessage(chatId, newMessage);
+    moveConversationToTop(chatId, true);
     return newMessage;
   }
 
