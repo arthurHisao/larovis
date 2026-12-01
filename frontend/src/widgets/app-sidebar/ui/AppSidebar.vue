@@ -3,162 +3,220 @@ import { ref } from "vue";
 import {
   Home,
   Megaphone,
-  ChevronDown,
+  ChevronRight,
   Building2,
   Users,
   Briefcase,
   HelpCircle,
 } from "lucide-vue-next";
 
-import { Button } from "@/shared/ui/button";
 import {
   Collapsible,
   CollapsibleTrigger,
   CollapsibleContent,
 } from "@/shared/ui/collapsible";
+import {
+  Sidebar,
+  SidebarContent,
+  SidebarFooter,
+  SidebarGroup,
+  SidebarGroupContent,
+  SidebarGroupLabel,
+  SidebarHeader,
+  SidebarMenu,
+  SidebarMenuButton,
+  SidebarMenuItem,
+  SidebarMenuSub,
+  SidebarMenuSubButton,
+  SidebarMenuSubItem,
+  SidebarRail,
+  SidebarTrigger,
+  useSidebar,
+} from "@/shared/ui/sidebar";
+import logo from "@/shared/assets/images/larovis.svg";
 
 const isOpen = ref(true);
+const { isMobile, setOpenMobile } = useSidebar();
+
+const handleNavigate = () => {
+  if (isMobile.value) {
+    setOpenMobile(false);
+  }
+};
 </script>
 
 <template>
-  <div class="flex flex-col h-full gap-4 py-4">
-    <!-- Links Principais -->
-    <div class="px-3 py-2">
-      <h2
-        class="mb-2 px-4 text-xs font-semibold tracking-tight text-muted-foreground uppercase"
+  <Sidebar
+    collapsible="icon"
+    class="top-16 h-[calc(100svh-4rem)]"
+  >
+    <SidebarHeader
+      v-if="isMobile"
+      class="flex-row items-center justify-between border-b border-sidebar-border px-4 h-16"
+    >
+      <RouterLink
+        to="/"
+        class="flex items-center gap-2 font-semibold text-lg tracking-tight hover:opacity-90 transition-opacity"
+        @click="handleNavigate"
       >
-        Navegação
-      </h2>
-      <nav class="space-y-1">
-        <Button variant="ghost">
-          <RouterLink
-            class="w-full justify-start gap-3 text-sm font-normal inline-flex"
-            :to="{
-              name: 'coming-soon',
-            }"
-          >
-            <Home class="h-4 w-4" />
-            Feed Principal
-          </RouterLink>
-        </Button>
-
-        <Button variant="ghost">
-          <RouterLink
-            class="w-full justify-start gap-3 text-sm font-normal inline-flex"
-            :to="{
-              name: 'coming-soon',
-            }"
-          >
-            <Megaphone class="h-4 w-4" />
-            Comunicados
-          </RouterLink>
-        </Button>
-        <!-- <Button
-          variant="ghost"
-          class="w-full justify-start gap-3 text-sm font-normal"
+        <div
+          class="flex items-center justify-center text-primary-foreground font-bold"
         >
-          <Bookmark class="h-4 w-4" />
-          Salvos
-        </Button> -->
-      </nav>
-    </div>
+          <img
+            :src="logo"
+            class="w-14 h-auto p-1"
+            alt="Logotipo"
+          />
+          <span class="text-primary">Larovis</span>
+        </div>
+      </RouterLink>
 
-    <!-- Sanfona: Departamentos (Collapsible) -->
-    <div class="px-3 py-2">
-      <Collapsible v-model:open="isOpen">
-        <CollapsibleTrigger as-child>
-          <Button
-            variant="ghost"
-            class="w-full justify-between px-4 text-xs font-semibold tracking-tight text-muted-foreground uppercase hover:bg-transparent"
-            as-child
-          >
-            <RouterLink
-              class="w-full justify-start gap-3 pl-8 text-sm font-normal"
-              :to="{
-                name: 'coming-soon',
-                query: { title: 'Central de Ajuda' },
-              }"
-            >
-              <span>Departamentos</span>
-              <ChevronDown
-                class="h-4 w-4 transition-transform duration-200"
-                :class="{ 'rotate-180': isOpen }"
-              />
-            </RouterLink>
-          </Button>
-        </CollapsibleTrigger>
+      <SidebarTrigger
+        class="text-sidebar-foreground/70 hover:text-sidebar-foreground"
+      />
+    </SidebarHeader>
 
-        <CollapsibleContent class="space-y-1 mt-1">
-          <Button
-            variant="ghost"
-            as-child
-          >
-            <RouterLink
-              class="w-full justify-start gap-3 pl-8 text-sm font-normal"
-              :to="{
-                name: 'coming-soon',
-              }"
-            >
-              <Building2 class="h-4 w-4 text-muted-foreground" />
-              Tecnologia (TI)
-            </RouterLink>
-          </Button>
+    <SidebarContent>
+      <!-- Links Principais -->
+      <SidebarGroup>
+        <div
+          class="flex items-center justify-between group-data-[collapsible=icon]:justify-center"
+        >
+          <SidebarGroupLabel class="group-data-[collapsible=icon]:hidden">
+            Navegação
+          </SidebarGroupLabel>
+          <SidebarTrigger
+            class="hidden md:inline-flex text-sidebar-foreground/70 hover:text-sidebar-foreground"
+          />
+        </div>
+        <SidebarGroupContent>
+          <SidebarMenu>
+            <SidebarMenuItem>
+              <SidebarMenuButton
+                as-child
+                tooltip="Feed Principal"
+              >
+                <RouterLink
+                  :to="{ name: 'coming-soon' }"
+                  @click="handleNavigate"
+                >
+                  <Home />
+                  <span>Feed Principal</span>
+                </RouterLink>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
 
-          <Button
-            variant="ghost"
-            as-child
-          >
-            <RouterLink
-              class="w-full justify-start gap-3 pl-8 text-sm font-normal"
-              :to="{
-                name: 'coming-soon',
-              }"
-            >
-              <Users class="h-4 w-4 text-muted-foreground" />
-              Recursos Humanos
-            </RouterLink>
-          </Button>
+            <SidebarMenuItem>
+              <SidebarMenuButton
+                as-child
+                tooltip="Comunicados"
+              >
+                <RouterLink
+                  :to="{ name: 'coming-soon' }"
+                  @click="handleNavigate"
+                >
+                  <Megaphone />
+                  <span>Comunicados</span>
+                </RouterLink>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+          </SidebarMenu>
+        </SidebarGroupContent>
+      </SidebarGroup>
 
-          <Button
-            variant="ghost"
+      <!-- Sanfona: Departamentos (Collapsible) -->
+      <SidebarGroup>
+        <SidebarGroupLabel>Organização</SidebarGroupLabel>
+        <SidebarMenu>
+          <Collapsible
+            v-model:open="isOpen"
             as-child
+            class="group/collapsible"
           >
-            <RouterLink
-              class="w-full justify-start gap-3 pl-8 text-sm font-normal"
-              :to="{
-                name: 'coming-soon',
-              }"
-            >
-              <Briefcase class="h-4 w-4 text-muted-foreground" />
-              Comercial & Vendas
-            </RouterLink>
-          </Button>
-        </CollapsibleContent>
-      </Collapsible>
-    </div>
+            <SidebarMenuItem>
+              <CollapsibleTrigger as-child>
+                <SidebarMenuButton tooltip="Departamentos">
+                  <Building2 />
+                  <span>Departamentos</span>
+                  <ChevronRight
+                    class="ml-auto transition-transform duration-200 group-data-[state=open]/collapsible:rotate-90"
+                  />
+                </SidebarMenuButton>
+              </CollapsibleTrigger>
+
+              <CollapsibleContent>
+                <SidebarMenuSub>
+                  <SidebarMenuSubItem>
+                    <SidebarMenuSubButton as-child>
+                      <RouterLink
+                        :to="{ name: 'coming-soon' }"
+                        @click="handleNavigate"
+                      >
+                        <Building2 class="text-muted-foreground" />
+                        <span>Tecnologia (TI)</span>
+                      </RouterLink>
+                    </SidebarMenuSubButton>
+                  </SidebarMenuSubItem>
+
+                  <SidebarMenuSubItem>
+                    <SidebarMenuSubButton as-child>
+                      <RouterLink
+                        :to="{ name: 'coming-soon' }"
+                        @click="handleNavigate"
+                      >
+                        <Users class="text-muted-foreground" />
+                        <span>Recursos Humanos</span>
+                      </RouterLink>
+                    </SidebarMenuSubButton>
+                  </SidebarMenuSubItem>
+
+                  <SidebarMenuSubItem>
+                    <SidebarMenuSubButton as-child>
+                      <RouterLink
+                        :to="{ name: 'coming-soon' }"
+                        @click="handleNavigate"
+                      >
+                        <Briefcase class="text-muted-foreground" />
+                        <span>Comercial & Vendas</span>
+                      </RouterLink>
+                    </SidebarMenuSubButton>
+                  </SidebarMenuSubItem>
+                </SidebarMenuSub>
+              </CollapsibleContent>
+            </SidebarMenuItem>
+          </Collapsible>
+        </SidebarMenu>
+      </SidebarGroup>
+    </SidebarContent>
 
     <!-- Links Úteis -->
-    <div class="px-3 py-2 mt-auto">
-      <h2
-        class="mb-2 px-4 text-xs font-semibold tracking-tight text-muted-foreground uppercase"
-      >
-        Suporte
-      </h2>
-      <nav class="space-y-1">
-        <Button
-          variant="ghost"
-          class="w-full justify-start gap-3 text-sm font-normal"
-          as-child
-        >
-          <RouterLink
-            class="flex gap-1 items-center"
-            :to="{ name: 'coming-soon' }"
-          >
-            <HelpCircle class="h-4 w-4" />
-            Central de Ajuda
-          </RouterLink>
-        </Button>
-      </nav>
-    </div>
-  </div>
+    <SidebarFooter>
+      <SidebarGroup class="p-0">
+        <SidebarGroupLabel>Suporte</SidebarGroupLabel>
+        <SidebarGroupContent>
+          <SidebarMenu>
+            <SidebarMenuItem>
+              <SidebarMenuButton
+                as-child
+                tooltip="Central de Ajuda"
+              >
+                <RouterLink
+                  :to="{
+                    name: 'coming-soon',
+                    query: { title: 'Central de Ajuda' },
+                  }"
+                  @click="handleNavigate"
+                >
+                  <HelpCircle />
+                  <span>Central de Ajuda</span>
+                </RouterLink>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+          </SidebarMenu>
+        </SidebarGroupContent>
+      </SidebarGroup>
+    </SidebarFooter>
+
+    <SidebarRail />
+  </Sidebar>
 </template>

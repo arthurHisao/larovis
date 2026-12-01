@@ -113,7 +113,9 @@ onMounted(() => {
 <template>
   <div class="space-y-6">
     <!-- Filtros Rápidos do Feed -->
-    <div class="flex items-center justify-between border-b border-border pb-2">
+    <div
+      class="flex items-center justify-between border-b border-border pb-2 overflow-auto"
+    >
       <h2 class="font-semibold text-lg text-foreground">Publicações</h2>
       <div class="flex gap-2">
         <Button

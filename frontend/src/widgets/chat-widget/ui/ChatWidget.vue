@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { onMounted, ref } from "vue";
+import { computed, onMounted, ref } from "vue";
+import { useMediaQuery } from "@vueuse/core";
 import { MessageCircle, ChevronUp, ChevronDown } from "lucide-vue-next";
 
 import { Card } from "@/shared/ui/card";
@@ -40,9 +41,26 @@ const draftMessages = ref<Record<number, string>>({});
 const replyingToMessages = ref<Record<number, ChatMessageType | undefined>>({});
 
 const messageStore = useMessageStore();
+const isMobile = useMediaQuery("(max-width: 767px)");
 const onlineUsersError = ref("");
 const conversationErrors = ref<Record<number, string>>({});
 let conversationListRequestId = 0;
+
+const displayedChatUserIds = computed(() => {
+  if (!isMobile.value) return activeChatUserIds.value;
+  if (activeGroupIds.value.length > 0) return [];
+  return activeChatUserIds.value.slice(-1);
+});
+
+const displayedGroupIds = computed(() =>
+  isMobile.value ? activeGroupIds.value.slice(-1) : activeGroupIds.value,
+);
+
+const hasActiveMobileChat = computed(
+  () =>
+    isMobile.value &&
+    (displayedChatUserIds.value.length > 0 || displayedGroupIds.value.length > 0),
+);
 
 const loadConversations = async (search = "") => {
   const requestId = ++conversationListRequestId;
@@ -149,7 +167,10 @@ const openChatWith = async (user: ChatUser) => {
     const groupId = user.chatId ?? user.id;
     conversationErrors.value[groupId] = "";
 
-    if (!activeGroupIds.value.includes(groupId)) {
+    if (isMobile.value) {
+      activeChatUserIds.value = [];
+      activeGroupIds.value = [groupId];
+    } else if (!activeGroupIds.value.includes(groupId)) {
       if (activeGroupIds.value.length >= 3) {
         const closedGroupId = activeGroupIds.value.shift();
         if (closedGroupId !== undefined) {
@@ -178,7 +199,10 @@ const openChatWith = async (user: ChatUser) => {
   // Fluxo privado (1-a-1)
   conversationErrors.value[user.id] = "";
 
-  if (!activeChatUserIds.value.includes(user.id)) {
+  if (isMobile.value) {
+    activeGroupIds.value = [];
+    activeChatUserIds.value = [user.id];
+  } else if (!activeChatUserIds.value.includes(user.id)) {
     if (activeChatUserIds.value.length >= 3) {
       const closedUserId = activeChatUserIds.value.shift();
       if (closedUserId !== undefined) {
@@ -267,9 +291,12 @@ const updateDraft = (userId: number, text: string) => {
 
 <template>
   <div
-    class="fixed bottom-0 right-6 z-40 flex flex-row-reverse items-end gap-3"
+    class="fixed bottom-0 right-4 md:right-6 z-40 flex flex-row-reverse items-end gap-3"
   >
-    <div class="w-72 shadow-lg transition-all duration-300">
+    <div
+      v-show="!hasActiveMobileChat"
+      class="w-72 max-w-[calc(100vw-2rem)] shadow-lg transition-all duration-300"
+    >
       <Card
         class="border-border bg-card overflow-hidden rounded-b-none border-b-0 py-0 gap-0"
       >
@@ -324,9 +351,9 @@ const updateDraft = (userId: number, text: string) => {
     </div>
 
     <ChatMessage
-      :active-chat-user-ids="activeChatUserIds"
+      :active-chat-user-ids="displayedChatUserIds"
       :collapsed-chat-user-ids="collapsedChatUserIds"
-      :active-group-ids="activeGroupIds"
+      :active-group-ids="displayedGroupIds"
       :collapsed-group-ids="collapsedGroupIds"
       :conversation-errors="conversationErrors"
       :draft-messages="draftMessages"

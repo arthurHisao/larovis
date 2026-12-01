@@ -1,10 +1,10 @@
 <script setup lang="ts">
-import { RouterLink, useRouter } from "vue-router";
 import { LogOut } from "lucide-vue-next";
-
+import { RouterLink, useRouter } from "vue-router";
 // Componentes da camada shared/ui do Shadcn
+import { useAuthStore, UserAvatar } from "@/entities/user";
+import logo from "@/shared/assets/images/larovis.svg";
 import { Button } from "@/shared/ui/button";
-import { Separator } from "@/shared/ui/separator";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -13,9 +13,8 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/shared/ui/dropdown-menu";
-import { useAuthStore } from "@/entities/user/model/auth.store";
-import logo from "@/shared/assets/images/larovis.svg";
-import UserAvatar from "@/entities/user/ui/UserAvatar.vue";
+import { Separator } from "@/shared/ui/separator";
+import { SidebarTrigger } from "@/shared/ui/sidebar";
 
 const authStore = useAuthStore();
 
@@ -29,11 +28,12 @@ const handleLogout = async () => {
 
 <template>
   <header
-    class="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 shadow-xs"
+    class="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-backdrop-filter:bg-background/60 shadow-xs"
   >
-    <div class="flex h-16 items-center justify-between px-6">
+    <div class="flex h-16 items-center justify-between px-4 sm:px-6">
       <!-- Marca / Logo -->
-      <div class="flex items-center gap-6">
+      <div class="flex items-center gap-4 flex-row-reverse">
+        <SidebarTrigger class="-ml-1 md:hidden" />
         <RouterLink
           to="/"
           class="flex items-center gap-2 font-semibold text-lg tracking-tight hover:opacity-90 transition-opacity"

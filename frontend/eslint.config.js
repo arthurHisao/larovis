@@ -5,6 +5,7 @@ import vueParser from "vue-eslint-parser";
 export default [
   // 1. Aplica a base recomendada do Vue para ele entender arquivos .vue
   ...pluginVue.configs["flat/recommended"],
+  ...tseslint.configs.recommended,
 
   // 2. Aplica as regras recomendadas do FSD
   fsdPlugin({

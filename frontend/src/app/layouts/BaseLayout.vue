@@ -2,29 +2,25 @@
 import { Calendar } from "@lucide/vue";
 import { AppHeader } from "@/widgets/app-header";
 import { AppSidebar } from "@/widgets/app-sidebar";
+import { ChatWidget } from "@/widgets/chat-widget";
 import { OfficialAnnouncementsCard } from "@/widgets/official-announcements";
 import { Card } from "@/shared/ui/card";
-import ChatWidget from "@/widgets/chat-widget/ui/ChatWidget.vue";
+import { SidebarProvider } from "@/shared/ui/sidebar";
 </script>
 
 <template>
-  <div
+  <SidebarProvider
     class="flex min-h-screen flex-col bg-background text-foreground font-sans"
   >
     <!-- Header / Navbar Superior -->
     <AppHeader />
 
     <div class="flex flex-1">
-      <!-- Sidebar Lateral -->
-      <aside
-        class="sticky top-16 h-[calc(100vh-4rem)] w-64 flex flex-col gap-4 py-4 overflow-y-auto shadow-sm"
-      >
-        <!-- <aside class="w-64 border-r border-border p-4 hidden md:block shadow-sm"> -->
-        <AppSidebar />
-      </aside>
+      <!-- Sidebar Lateral (Off-canvas no mobile, Collapsible no desktop) -->
+      <AppSidebar />
 
       <!-- Conteúdo Principal Dinâmico -->
-      <main class="flex-1 p-6">
+      <main class="flex-1 min-w-0 p-4 sm:p-6">
         <div class="max-w-5xl mx-auto">
           <RouterView />
         </div>
@@ -57,5 +53,5 @@ import ChatWidget from "@/widgets/chat-widget/ui/ChatWidget.vue";
 
     <!-- Chat -->
     <ChatWidget />
-  </div>
+  </SidebarProvider>
 </template>

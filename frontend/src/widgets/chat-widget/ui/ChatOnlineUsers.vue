@@ -100,7 +100,7 @@ onBeforeUnmount(() => {
 <template>
   <div
     v-show="isOpen"
-    class="p-3 space-y-3 h-96 overflow-y-auto"
+    class="p-3 space-y-3 h-96 max-h-[calc(100dvh-8rem)] overflow-y-auto"
     @scroll.passive="handleScroll"
   >
     <div class="flex justify-between gap-1 items-center">

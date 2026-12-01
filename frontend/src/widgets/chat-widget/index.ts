@@ -1,0 +1,2 @@
+// src/widgets/chat-widget/index.ts
+export { default as ChatWidget } from "./ui/ChatWidget.vue";

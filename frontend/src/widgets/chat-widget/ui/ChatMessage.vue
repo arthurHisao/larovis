@@ -472,7 +472,7 @@ const handleDraftUpdate = (
   <div
     v-for="groupId in activeGroupIds"
     :key="`group-${groupId}`"
-    class="w-80 shadow-lg transition-all duration-300"
+    class="w-[calc(100vw-2rem)] max-w-sm md:w-80 shadow-lg transition-all duration-300"
   >
     <Card
       v-if="getGroup(groupId)"
@@ -607,7 +607,7 @@ const handleDraftUpdate = (
       >
         <div
           v-show="!isGroupCollapsed(groupId)"
-          class="h-96 flex flex-col justify-between relative"
+          class="h-96 max-h-[calc(100dvh-8rem)] flex flex-col justify-between relative"
         >
           <div
             :ref="(el) => setChatContainer(roomKey('group', groupId), el)"
@@ -890,7 +890,7 @@ const handleDraftUpdate = (
   <div
     v-for="userId in activeChatUserIds"
       :key="`user-${userId}`"
-      class="w-80 shadow-lg transition-all duration-300"
+      class="w-[calc(100vw-2rem)] max-w-sm md:w-80 shadow-lg transition-all duration-300"
     >
       <Card
         v-if="getUser(userId)"
@@ -981,7 +981,7 @@ const handleDraftUpdate = (
         >
           <div
             v-show="!isCollapsed(userId)"
-            class="h-96 flex flex-col justify-between"
+            class="h-96 max-h-[calc(100dvh-8rem)] flex flex-col justify-between"
           >
             <div
               :ref="(el) => setChatContainer(roomKey('user', userId), el)"

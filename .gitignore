@@ -1,3 +1,4 @@
 **/node_modules/
 frontend/.env
 CHAT_MODIFICATIONS_REVIEW.md
+frontend/dist
